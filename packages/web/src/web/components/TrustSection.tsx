@@ -112,6 +112,54 @@ export default function TrustSection({ theme }: { theme: Theme }) {
           })}
         </div>
 
+        {/* Truck / in-the-field photo */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+          style={{
+            borderRadius: 24,
+            overflow: "hidden",
+            marginBottom: 72,
+            position: "relative",
+            aspectRatio: "21/7",
+          }}
+        >
+          <img
+            src="/truck.png"
+            alt="Fantastic HVAC service truck in Beaumont CA"
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+          <div style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(90deg, rgba(2,6,23,0.75) 0%, rgba(2,6,23,0.1) 60%, transparent 100%)",
+          }} />
+          <div style={{ position: "absolute", left: 36, top: "50%", transform: "translateY(-50%)" }}>
+            <div style={{
+              fontSize: 11,
+              fontWeight: 700,
+              color: theme.accent,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              fontFamily: "monospace",
+              marginBottom: 8,
+            }}>
+              Serving Beaumont & the Inland Empire
+            </div>
+            <div style={{
+              fontSize: "clamp(20px, 3vw, 32px)",
+              fontWeight: 900,
+              color: "#fff",
+              letterSpacing: "-0.04em",
+              lineHeight: 1.1,
+            }}>
+              On the Road.<br />Ready for Your Call.
+            </div>
+          </div>
+        </motion.div>
+
         {/* Team section */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -156,23 +204,50 @@ export default function TrustSection({ theme }: { theme: Theme }) {
                 textAlign: "center",
               }}
             >
-              {/* Avatar */}
+              {/* Avatar — real photo */}
               <div style={{
-                width: 72,
-                height: 72,
+                width: 80,
+                height: 80,
                 borderRadius: "50%",
-                background: `linear-gradient(135deg, ${member.color}33, ${member.color}11)`,
-                border: `2px solid ${member.color}44`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                border: `2px solid ${member.color}55`,
+                overflow: "hidden",
                 margin: "0 auto 16px",
-                fontSize: 22,
-                fontWeight: 800,
-                color: member.color,
-                letterSpacing: "-0.02em",
+                boxShadow: `0 0 20px ${member.color}30`,
+                background: `linear-gradient(135deg, ${member.color}22, ${member.color}08)`,
               }}>
-                {member.initials}
+                {(member as any).photo ? (
+                  <img
+                    src={(member as any).photo}
+                    alt={member.name}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    onError={(e) => {
+                      // Fallback to initials if photo fails
+                      const el = e.currentTarget;
+                      el.style.display = "none";
+                      const parent = el.parentElement!;
+                      parent.style.display = "flex";
+                      parent.style.alignItems = "center";
+                      parent.style.justifyContent = "center";
+                      parent.style.fontSize = "22px";
+                      parent.style.fontWeight = "800";
+                      parent.style.color = member.color;
+                      parent.textContent = member.initials;
+                    }}
+                  />
+                ) : (
+                  <div style={{
+                    width: "100%",
+                    height: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 22,
+                    fontWeight: 800,
+                    color: member.color,
+                  }}>
+                    {member.initials}
+                  </div>
+                )}
               </div>
               <div style={{ fontSize: 16, fontWeight: 700, color: theme.text, marginBottom: 4, letterSpacing: "-0.02em" }}>
                 {member.name}

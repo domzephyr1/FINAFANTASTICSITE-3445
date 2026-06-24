@@ -63,6 +63,52 @@ export default function ServicesSection({ theme }: { theme: Theme }) {
           </p>
         </motion.div>
 
+        {/* Photo strip — 3 service images */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1.6fr 1fr 1fr",
+            gap: 12,
+            marginBottom: 60,
+            borderRadius: 20,
+            overflow: "hidden",
+          }}
+        >
+          {[
+            { src: "/service-repair.png", label: "AC Repair & Diagnostics" },
+            { src: "/service-comfort.png", label: "Your Comfort, Guaranteed" },
+            { src: "/service-install.png", label: "New System Installs" },
+          ].map(({ src, label }, i) => (
+            <div key={i} style={{ position: "relative", aspectRatio: i === 0 ? "16/10" : "4/3", overflow: "hidden" }}>
+              <img
+                src={src}
+                alt={label}
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
+              <div style={{
+                position: "absolute",
+                inset: 0,
+                background: "linear-gradient(0deg, rgba(2,6,23,0.7) 0%, transparent 60%)",
+              }} />
+              <div style={{
+                position: "absolute",
+                bottom: 12,
+                left: 14,
+                fontSize: 11,
+                fontWeight: 700,
+                color: "#fff",
+                letterSpacing: "0.02em",
+              }}>
+                {label}
+              </div>
+            </div>
+          ))}
+        </motion.div>
+
         {/* Service grid */}
         <div style={{
           display: "grid",

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { ShieldCheck, Zap } from "lucide-react";
+import { ShieldCheck, MapPin } from "lucide-react";
 import type { Theme } from "../lib/themes";
+import { BRAND } from "../lib/config";
 
 export default function ScentBridge({ theme }: { theme: Theme }) {
   return (
@@ -14,25 +15,22 @@ export default function ScentBridge({ theme }: { theme: Theme }) {
         zIndex: 40,
         backdropFilter: "blur(16px)",
         WebkitBackdropFilter: "blur(16px)",
-        background: `linear-gradient(180deg, rgba(${theme.accentRgb},0.12) 0%, rgba(${theme.accentRgb},0.04) 100%)`,
-        borderBottom: `1px solid rgba(${theme.accentRgb},0.18)`,
+        background: `linear-gradient(180deg, rgba(${theme.accentRgb},0.13) 0%, rgba(${theme.accentRgb},0.05) 100%)`,
+        borderBottom: `1px solid rgba(${theme.accentRgb},0.2)`,
         padding: "10px 16px",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        {/* Verification badge */}
-        <div style={{
-          position: "relative",
-          flexShrink: 0,
-        }}>
+        {/* Shield badge */}
+        <div style={{ position: "relative", flexShrink: 0 }}>
           <motion.div
-            animate={{ scale: [1, 1.15, 1] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ scale: [1, 1.2, 1] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             style={{
               position: "absolute",
               inset: -4,
               borderRadius: "50%",
-              background: `rgba(${theme.accentRgb},0.2)`,
+              background: `rgba(${theme.accentRgb},0.18)`,
             }}
           />
           <div style={{
@@ -54,47 +52,48 @@ export default function ScentBridge({ theme }: { theme: Theme }) {
           <div style={{
             display: "flex",
             alignItems: "center",
-            gap: 6,
-            marginBottom: 1,
+            gap: 5,
+            marginBottom: 2,
           }}>
-            <Zap size={10} color={theme.accent} fill={theme.accent} />
+            <MapPin size={9} color={theme.accent} />
             <span style={{
               fontSize: 9,
               fontWeight: 700,
-              letterSpacing: "0.12em",
+              letterSpacing: "0.1em",
               color: theme.accent,
               textTransform: "uppercase",
               fontFamily: "'JetBrains Mono', monospace",
             }}>
-              POSTCARD SCANNED SUCCESSFULLY
+              This page was created for {BRAND.serviceArea} households
             </span>
           </div>
           <p style={{
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 600,
             color: theme.text,
             margin: 0,
             lineHeight: 1.3,
             letterSpacing: "-0.01em",
           }}>
-            <span style={{ color: theme.accentLight }}>$100 Promotional Credit</span> — Active & Reserved
+            Your postcard promo is active —{" "}
+            <span style={{ color: theme.accentLight }}>${BRAND.promoCredit} diagnostic credit reserved</span>
           </p>
         </div>
 
-        {/* Live badge */}
+        {/* Exclusive badge */}
         <div style={{
           display: "flex",
           alignItems: "center",
           gap: 4,
-          background: `rgba(${theme.accentRgb},0.12)`,
+          background: `rgba(${theme.accentRgb},0.1)`,
           border: `1px solid rgba(${theme.accentRgb},0.25)`,
           borderRadius: 20,
-          padding: "3px 8px",
+          padding: "4px 10px",
           flexShrink: 0,
         }}>
           <motion.div
             animate={{ opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1, repeat: Infinity }}
+            transition={{ duration: 1.2, repeat: Infinity }}
             style={{
               width: 5,
               height: 5,
@@ -102,7 +101,9 @@ export default function ScentBridge({ theme }: { theme: Theme }) {
               background: theme.statusDot,
             }}
           />
-          <span style={{ fontSize: 9, fontWeight: 700, color: theme.accent, letterSpacing: "0.06em" }}>LIVE</span>
+          <span style={{ fontSize: 9, fontWeight: 700, color: theme.accent, letterSpacing: "0.06em", whiteSpace: "nowrap" }}>
+            POSTCARD OFFER
+          </span>
         </div>
       </div>
     </motion.div>

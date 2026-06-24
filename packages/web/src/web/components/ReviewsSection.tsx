@@ -186,7 +186,7 @@ export default function ReviewsSection({ theme }: { theme: Theme }) {
                     {review.name}
                   </div>
                   <div style={{ fontSize: 11, color: theme.textMuted }}>
-                    {review.location} · {review.date}
+                    {(review as any).neighborhood ?? review.location} · {review.date}
                   </div>
                 </div>
                 <div style={{

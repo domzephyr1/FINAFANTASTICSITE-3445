@@ -34,21 +34,33 @@ export default function HeroSection({
       id="hero"
       style={{
         minHeight: "100vh",
-        background: `radial-gradient(ellipse 80% 60% at 50% -10%, rgba(${theme.accentRgb},0.18) 0%, transparent 70%), ${theme.bg}`,
         paddingTop: 68,
         position: "relative",
         overflow: "hidden",
       }}
     >
-      {/* Grid texture overlay */}
+      {/* Hero background image with dark overlay */}
       <div style={{
         position: "absolute",
         inset: 0,
-        backgroundImage: `
-          linear-gradient(rgba(${theme.accentRgb},0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(${theme.accentRgb},0.03) 1px, transparent 1px)
-        `,
-        backgroundSize: "60px 60px",
+        backgroundImage: "url('/hero-image.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center 30%",
+        zIndex: 0,
+      }} />
+      {/* Gradient overlay — left dark for copy legibility, right lighter */}
+      <div style={{
+        position: "absolute",
+        inset: 0,
+        background: `linear-gradient(105deg, rgba(2,6,23,0.95) 0%, rgba(2,6,23,0.85) 45%, rgba(2,6,23,0.55) 75%, rgba(2,6,23,0.35) 100%)`,
+        zIndex: 1,
+      }} />
+      {/* Accent color tint */}
+      <div style={{
+        position: "absolute",
+        inset: 0,
+        background: `radial-gradient(ellipse 60% 50% at 50% -10%, rgba(${theme.accentRgb},0.12) 0%, transparent 70%)`,
+        zIndex: 2,
         pointerEvents: "none",
       }} />
 
@@ -61,7 +73,7 @@ export default function HeroSection({
         gap: 64,
         alignItems: "center",
         position: "relative",
-        zIndex: 1,
+        zIndex: 3,
       }} className="hero-grid">
 
         {/* Left: copy */}
@@ -89,20 +101,39 @@ export default function HeroSection({
           </motion.div>
 
           <motion.h1 {...stagger(1)} style={{
-            fontSize: "clamp(36px, 5vw, 60px)",
+            fontSize: "clamp(32px, 5vw, 58px)",
             fontWeight: 900,
             color: theme.text,
             letterSpacing: "-0.04em",
             lineHeight: 1.08,
             margin: "0 0 20px",
           }}>
-            Southeast Texas'<br />
-            <span style={{
-              color: theme.accentLight,
-              textShadow: `0 0 40px rgba(${theme.accentRgb},0.5)`,
-            }}>
-              #1 HVAC Team
-            </span>
+            {isQRMode ? (
+              <>
+                Your AC Acting Up?<br />
+                <span style={{
+                  color: theme.accentLight,
+                  textShadow: `0 0 40px rgba(${theme.accentRgb},0.5)`,
+                  fontSize: "clamp(22px, 3.5vw, 40px)",
+                  fontWeight: 800,
+                  lineHeight: 1.2,
+                  display: "block",
+                  marginTop: 6,
+                }}>
+                  Claim Your ${BRAND.promoCredit} Credit Before<br />Today's Schedule Fills Up.
+                </span>
+              </>
+            ) : (
+              <>
+                Fast HVAC Repair<br />
+                <span style={{
+                  color: theme.accentLight,
+                  textShadow: `0 0 40px rgba(${theme.accentRgb},0.5)`,
+                }}>
+                  in {BRAND.serviceArea}
+                </span>
+              </>
+            )}
           </motion.h1>
 
           <motion.p {...stagger(2)} style={{
@@ -112,8 +143,10 @@ export default function HeroSection({
             margin: "0 0 36px",
             maxWidth: 480,
           }}>
-            Same-day service. Upfront pricing. {BRAND.yearsInBusiness} years serving the Beaumont area. 
-            We fix it right — or it's free.
+            {isQRMode
+              ? `Priority scheduling is reserved for postcard recipients. Same-day service, upfront pricing, and ${BRAND.yearsInBusiness} years serving the Inland Empire.`
+              : `Same-day service. Upfront pricing. ${BRAND.yearsInBusiness} years serving Beaumont and the Pass Area. We fix it right — or it's free.`
+            }
           </motion.p>
 
           {/* Stats row */}
@@ -245,7 +278,7 @@ export default function HeroSection({
                 marginBottom: 16,
                 fontFamily: "monospace",
               }}>
-                Quick Book
+                Postcard Recipient Offer
               </div>
               <div style={{
                 fontSize: 22,
@@ -254,10 +287,10 @@ export default function HeroSection({
                 letterSpacing: "-0.03em",
                 marginBottom: 6,
               }}>
-                Get a Tech Out Today
+                Request Same-Day Service
               </div>
               <div style={{ fontSize: 13, color: theme.textMuted, marginBottom: 24, lineHeight: 1.5 }}>
-                Same-day appointments available in Beaumont and surrounding areas.
+                Your ${BRAND.promoCredit} promotional credit is pre-applied. Takes 30 seconds.
               </div>
 
               {/* Quick form */}
@@ -332,6 +365,7 @@ export default function HeroSection({
           alignItems: "center",
           gap: 4,
           opacity: 0.4,
+          zIndex: 3,
         }}
       >
         <span style={{ fontSize: 10, color: theme.textMuted, letterSpacing: "0.08em" }}>SCROLL</span>
